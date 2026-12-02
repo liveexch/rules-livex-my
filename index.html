@@ -4,45 +4,91 @@
 <title>Правила чатов сети Live</title>
 <meta name="description" content="Единые правила чатов сети Live: реклама и объявления, новые участники, жалобы.">
 <meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
 <style>
-:root{--bg:#fbfaf7;--fg:#1d2327;--muted:#5d676d;--accent:#0b7a86;--accent-bg:#e6f4f5;--card:#fff;--line:#e3e1da;
---ok:#1b7f4a;--ok-bg:#e8f5ed;--no:#b3261e;--no-bg:#fdecea;--key:#fff4d6;--key-line:#e0a800}
-@media(prefers-color-scheme:dark){:root{--bg:#14181a;--fg:#e8ecee;--muted:#9aa5ab;--accent:#4cc3cf;--accent-bg:#17292c;--card:#1b2023;
---line:#2c3337;--ok:#6fd49a;--ok-bg:#15271d;--no:#ff8a80;--no-bg:#2b1816;--key:#2d2610;--key-line:#d4a72c}}
+:root{color-scheme:light dark;--bg:#f7f5ef;--fg:#1c2226;--muted:#59646a;--accent:#0b7a86;--accent-bg:#e3f2f3;--card:#fff;--line:#e2dfd5;
+--ok:#1b7f4a;--ok-bg:#e6f4ec;--no:#b3261e;--no-bg:#fcebe9;--key:#fff3d1;--key-line:#e0a800;--warn:#d9822b;
+--c-a:#0b7a86;--c-b:#2e7d32;--c-c:#6a4bb0;--c-d:#c0560f;--c-e:#b3261e;--c-f:#0f6aa8;--draft:#fff3d1;--draft-fg:#6b4a00}
+@media(prefers-color-scheme:dark){:root{--bg:#121618;--fg:#e8ecee;--muted:#9aa6ac;--accent:#52c6d2;--accent-bg:#16292c;--card:#1b2124;--line:#2d3539;
+--ok:#6fd49a;--ok-bg:#14261c;--no:#ff8f86;--no-bg:#2a1715;--key:#2d2610;--key-line:#d4a72c;--warn:#f0a35c;
+--c-a:#52c6d2;--c-b:#76d07b;--c-c:#b39ae8;--c-d:#f0a35c;--c-e:#ff8f86;--c-f:#69b8ee;--draft:#33290a;--draft-fg:#f3d98a}}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-main{max-width:760px;margin:0 auto;padding:0 18px 56px}
-.hero{padding:34px 0 8px;border-bottom:3px solid var(--accent);margin-bottom:22px}
-.kicker{margin:0;color:var(--accent);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
-h1{margin:6px 0 8px;font-size:clamp(30px,8vw,44px);line-height:1.1}
-.lead{margin:0 0 16px;color:var(--muted);font-size:19px}
-h2{margin:0 0 12px;font-size:clamp(22px,5.5vw,28px);line-height:1.2;color:var(--accent)}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-wrap:anywhere}
+.draft{position:sticky;top:0;z-index:5;background:var(--draft);color:var(--draft-fg);text-align:center;font-size:14px;font-weight:600;padding:8px 12px;border-bottom:2px solid var(--key-line)}
+main{max-width:760px;margin:0 auto;padding:0 16px 56px}
+.hero{margin:18px 0 22px;padding:26px 20px 22px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#0b7a86 0%,#14a3a0 55%,#2e9e6a 100%)}
+@media(prefers-color-scheme:dark){.hero{background:linear-gradient(135deg,#0d4f57 0%,#10706f 55%,#1d6a48 100%)}}
+.kicker{margin:0;font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:13px;opacity:.9}
+h1{margin:6px 0 8px;font-size:clamp(32px,9vw,46px);line-height:1.08}
+.lead{margin:0 0 14px;font-size:18px;opacity:.95}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{background:rgba(255,255,255,.2);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+h2{margin:0 0 12px;font-size:clamp(22px,5.8vw,28px);line-height:1.2;display:flex;align-items:center;gap:10px}
 h3{margin:22px 0 8px;font-size:19px}
-section{margin:34px 0;scroll-margin-top:14px}
-p{margin:0 0 14px}
-a{color:var(--accent);text-underline-offset:2px}
-strong{font-weight:700}
-.toc{background:var(--accent-bg);border-radius:14px;padding:16px 20px;margin:22px 0}
-.toc h2{font-size:18px;margin:0 0 6px;color:var(--fg)}
-.toc ol{margin:0;padding-left:22px}.toc li{margin:6px 0}.toc a{text-decoration:none;font-weight:600}
-blockquote.key{margin:22px 0;padding:16px 18px;background:var(--key);border-left:6px solid var(--key-line);border-radius:0 12px 12px 0;font-size:18px}
-ul.rules{padding-left:0;list-style:none;counter-reset:r}
-ul.rules li{counter-increment:r;position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 48px;margin:10px 0}
-ul.rules li::before{content:counter(r);position:absolute;left:12px;top:11px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:14px;line-height:26px;text-align:center}
-.two{display:grid;gap:14px;grid-template-columns:1fr}
+.sec{margin:26px 0;padding:20px 18px 8px;background:var(--card);border:1px solid var(--line);border-radius:20px;border-top:5px solid var(--c);scroll-margin-top:56px}
+.s-ads{--c:var(--c-a)}.s-new{--c:var(--c-b)}.s-other{--c:var(--c-c)}.s-bot{--c:var(--c-d)}.s-report{--c:var(--c-e)}.s-chats{--c:var(--c-f)}
+.sec h2{color:var(--c)}
+.ico{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:11px;font-size:19px;line-height:1;background:var(--c-bg,var(--accent-bg))}
+.ico.a{--c-bg:color-mix(in srgb,var(--c-a) 16%,transparent)}.ico.b{--c-bg:color-mix(in srgb,var(--c-b) 16%,transparent)}.ico.c{--c-bg:color-mix(in srgb,var(--c-c) 16%,transparent)}
+.ico.d{--c-bg:color-mix(in srgb,var(--c-d) 16%,transparent)}.ico.e{--c-bg:color-mix(in srgb,var(--c-e) 16%,transparent)}.ico.f{--c-bg:color-mix(in srgb,var(--c-f) 16%,transparent)}
+p{margin:0 0 14px}a{color:var(--accent);text-underline-offset:2px}
+.intro{margin:0 4px}
+.toc{background:var(--accent-bg);border-radius:18px;padding:16px 18px 12px;margin:22px 0}
+.toc h2{font-size:18px;margin:0 0 10px;color:var(--fg)}
+.toc ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.toc a{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.toc .ico{width:32px;height:32px;font-size:17px}
+blockquote.key{margin:22px 0;padding:16px 18px;background:var(--key);border-left:6px solid var(--key-line);border-radius:0 14px 14px 0;font-size:17.5px}
+ul.rules{padding:0;list-style:none;counter-reset:r}
+ul.rules li{counter-increment:r;position:relative;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px 50px;margin:10px 0}
+ul.rules li::before{content:counter(r);position:absolute;left:12px;top:12px;width:27px;height:27px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:14px;line-height:27px;text-align:center}
+@media(prefers-color-scheme:dark){ul.rules li::before{color:#102024}}
+ul.plain{list-style:none;padding:0;margin:0 0 14px}ul.plain li{margin:8px 0;padding:10px 14px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.two{display:grid;gap:14px;grid-template-columns:1fr;margin-bottom:6px}
 @media(min-width:640px){.two{grid-template-columns:1fr 1fr}}
-.two>div{border-radius:14px;padding:6px 16px 8px}.two h3{margin-top:12px}.two ul{padding-left:20px;margin:0 0 8px}.two li{margin:8px 0}
+.two>div{border-radius:16px;padding:4px 16px 8px}.two h3{margin-top:12px}.two ul{padding-left:20px;margin:0 0 8px}.two li{margin:8px 0}
 .ok{background:var(--ok-bg)}.ok h3{color:var(--ok)}.no{background:var(--no-bg)}.no h3{color:var(--no)}
-.chatlist{list-style:none;padding:0}.chatlist li{padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+figure.info{margin:20px 0;padding:14px;border-radius:18px;background:var(--accent-bg);border:1px solid var(--line)}
+figure.info figcaption{font-weight:700;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--c);margin:0 0 10px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:560px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 10px;display:flex;flex-direction:column;gap:2px;text-align:center}
+.t-ico{font-size:26px;line-height:1.2}.tile b{font-size:16px}.tile small{font-size:13px;line-height:1.35;color:var(--muted)}
+.strip{margin:10px 0 0;padding:8px 12px;border-radius:12px;background:var(--no-bg);color:var(--no);font-weight:600;font-size:15px;text-align:center}
+.path{display:grid;grid-template-columns:1fr;gap:0}
+.seg{border-radius:14px;padding:12px 14px;color:#fff}
+.seg .when{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.92}
+.seg b{display:block;font-size:20px;margin:2px 0 6px}
+.seg ul{list-style:none;margin:0;padding:0;font-size:15px}.seg li{margin:3px 0}
+.seg.warn{background:#c9741f}.seg.free{background:#23885a}
+.mid{display:flex;align-items:center;gap:10px;padding:2px 0 2px 22px;color:var(--muted);font-size:13px;font-weight:700}
+.mid i{width:4px;height:26px;border-radius:2px;background:linear-gradient(#c9741f,#23885a)}
+@media(min-width:560px){.path{grid-template-columns:1fr 70px 1fr;align-items:stretch}.mid{flex-direction:column;justify-content:center;padding:0}.mid i{width:100%;height:4px}}
+@media(prefers-color-scheme:dark){.seg.warn{background:#7a4512}.seg.free{background:#16583a}}
+.ladder{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:l}
+.ladder li{counter-increment:l;display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--lc);border-radius:12px;padding:10px 12px}
+.ladder li::before{content:counter(l);grid-row:1/3;width:30px;height:30px;border-radius:50%;background:var(--lc);color:#fff;font-weight:700;text-align:center;line-height:30px}
+.ladder b{font-size:16px}.ladder span{font-size:14px;color:var(--muted);line-height:1.4}
+.l1{--lc:#2e9e6a}.l2{--lc:#d9a21b}.l3{--lc:#d9822b}.l4{--lc:#b3261e}
+.ladder .l2{margin-left:8px}.ladder .l3{margin-left:16px}.ladder .l4{margin-left:24px}
+@media(prefers-color-scheme:dark){.ladder li::before{color:#10181a}}
+.chatlist{list-style:none;padding:0}.chatlist li{padding:10px 14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;margin:8px 0}
 .chatlist span{color:var(--muted)}
 code{background:var(--accent-bg);padding:1px 6px;border-radius:6px;font-size:.92em}
-.final{margin:40px 0 0;padding:20px;text-align:center;font-size:22px;color:var(--no);background:var(--no-bg);border-radius:14px;border:2px solid var(--no)}
+.final{margin:30px 0 0;padding:20px;text-align:center;font-size:22px;color:var(--no);background:var(--no-bg);border-radius:18px;border:2px solid var(--no)}
 footer{margin-top:28px;color:var(--muted);font-size:14px;text-align:center}
-</style></head><body><main>
+</style></head><body>
+<div class="draft" role="note">🚧 Черновик — на проверке. Текст может измениться.</div>
+<main>
 <header class="hero">
   <p class="kicker">Сеть чатов Live</p>
   <h1>Правила чатов</h1>
   <p class="lead">Единые правила для всех чатов сети: что можно, что нельзя и как публиковать свои предложения.</p>
+  <ul class="chips" aria-label="Коротко">
+    <li>🔗 ссылки разрешены</li>
+    <li>📸 фото и видео по теме</li>
+    <li>🛍 объявления — по форме</li>
+  </ul>
 </header>
 
 <section class="intro">
@@ -53,19 +99,32 @@ footer{margin-top:28px;color:var(--muted);font-size:14px;text-align:center}
 <nav class="toc" aria-label="Оглавление">
   <h2>Содержание</h2>
   <ol>
-    <li><a href="#ads">📣 Реклама в группе</a></li>
-    <li><a href="#newbies">🆕 Для новых пользователей</a></li>
-    <li><a href="#other">💬 Прочие правила</a></li>
-    <li><a href="#report">🚨 Жалобы и ошибочные ограничения</a></li>
-    <li><a href="#chats">🌴 Правила отдельных чатов</a></li>
+    <li><a href="#ads"><span class="ico a">📣</span>Реклама в группе</a></li>
+    <li><a href="#newbies"><span class="ico b">🆕</span>Для новых пользователей</a></li>
+    <li><a href="#other"><span class="ico c">💬</span>Прочие правила</a></li>
+    <li><a href="#bot"><span class="ico d">🤖</span>Что делает бот</a></li>
+    <li><a href="#report"><span class="ico e">🚨</span>Жалобы и ошибочные ограничения</a></li>
+    <li><a href="#chats"><span class="ico f">🌴</span>Правила отдельных чатов</a></li>
   </ol>
 </nav>
 
-<section id="ads">
-  <h2>📣 Реклама в группе</h2>
+<section id="ads" class="sec s-ads">
+  <h2><span class="ico a">📣</span>Реклама в группе</h2>
   <p>Мы хотим создать пространство, где каждый участник может получать ценную информацию и делиться своим опытом, без назойливой рекламы, которая не несёт в себе полезности. Поэтому <strong>реклама в группе строго запрещена.</strong></p>
   <p>Однако мы понимаем, что некоторые из вас предлагают свои коммерческие услуги или товары, которые могут быть интересны другим участникам. Поэтому мы <strong>разрешаем бесплатно публиковать ваши коммерческие предложения</strong>, в соответствии с правилами ниже.</p>
   <p>Чем же отличаются коммерческие предложения от обычной рекламы? В первую очередь <strong>полнотой информации</strong>. Когда вы публикуете коммерческое предложение, пожалуйста, включите все необходимые детали, чтобы потенциальные клиенты могли принять взвешенное решение. Укажите <strong>конкретную цену (без диапазонов), место, полное описание</strong> товара или услуги, приложите фотографии и другие необходимые документы. Мы просим вас избегать отсылок в личные сообщения для получения более подробной информации.</p>
+
+  <figure class="info" aria-label="Из чего состоит хорошее объявление">
+    <figcaption>Хорошее объявление: четыре части</figcaption>
+    <div class="tiles">
+      <div class="tile"><span class="t-ico">💰</span><b>Цена</b><small>одна, конкретная: без «от» и диапазонов</small></div>
+      <div class="tile"><span class="t-ico">📍</span><b>Место</b><small>где это можно получить или увидеть</small></div>
+      <div class="tile"><span class="t-ico">📝</span><b>Описание</b><small>полное, с фото и документами</small></div>
+      <div class="tile"><span class="t-ico">🗓</span><b>Раз в 7 дней</b><small>не чаще, чем раз в неделю</small></div>
+    </div>
+    <p class="strip">Без «пишите в личку»: вся информация — в самом объявлении</p>
+  </figure>
+
   <p>Наша цель состоит в том, чтобы ваше предложение было чётким и понятным для всех участников. <strong>Вам необходимо составить сообщение таким образом, чтобы, прочитав его, у участника группы не было к вам вопросов.</strong> И единственная причина, по которой он вам может написать, — это желание купить вашу услугу/товар на публично обозначенных вами условиях!</p>
 
   <blockquote class="key">
@@ -91,14 +150,32 @@ footer{margin-top:28px;color:var(--muted);font-size:14px;text-align:center}
   </ul>
 </section>
 
-<section id="newbies">
-  <h2>🆕 Для новых пользователей</h2>
+<section id="newbies" class="sec s-new">
+  <h2><span class="ico b">🆕</span>Для новых пользователей</h2>
   <p>Первые две недели после добавления в чат не используйте ссылки и слова, которые часто используются спамерами (крипто, обучение, доход и т. п.), и не просите, чтобы вам кто-то написал в личку.</p>
+
+  <figure class="info" aria-label="Путь новичка: день 0, день 14">
+    <figcaption>Путь новичка</figcaption>
+    <div class="path">
+      <div class="seg warn">
+        <span class="when">День 0 → 14</span>
+        <b>Осторожно</b>
+        <ul><li>🚫 ссылки</li><li>🚫 слова-приманки</li><li>🚫 «пишите в личку»</li></ul>
+      </div>
+      <div class="mid" aria-hidden="true"><i></i><span>день 14</span></div>
+      <div class="seg free">
+        <span class="when">С 15-го дня</span>
+        <b>Свободно</b>
+        <ul><li>✅ ссылки по теме</li><li>✅ обычное общение</li></ul>
+      </div>
+    </div>
+  </figure>
+
   <p>За подобные действия вы автоматически получите <strong>мут</strong> (ограничение писать в чате) от нашей антиспам-системы. Если вы не спамер, то для разбана пишите: <a href="https://t.me/CancunLive">@CancunLive</a></p>
 </section>
 
-<section id="other">
-  <h2>💬 Прочие правила</h2>
+<section id="other" class="sec s-other">
+  <h2><span class="ico c">💬</span>Прочие правила</h2>
   <div class="two">
     <div class="ok">
       <h3>✅ Разрешено</h3>
@@ -117,19 +194,45 @@ footer{margin-top:28px;color:var(--muted);font-size:14px;text-align:center}
       </ul>
     </div>
   </div>
+  <h3>Язык и пустые сообщения</h3>
+  <ul class="plain">
+    <li>🌐 Пишите по-русски, по-испански или по-английски: сообщения на других языках удаляются.</li>
+    <li>💤 Пустые сообщения («привет», «как дела», «1», стикер без текста) удаляются с подсказкой: напишите сразу то, что хотели сказать.</li>
+  </ul>
   <p><strong>Все исключения — только по согласованию с <a href="https://t.me/CancunLive">@CancunLive</a></strong></p>
   <p>Воздерживайтесь от публикации негативной информации и новостей. Мы стремимся создать позитивное сообщество, где каждый может наслаждаться общением и обмениваться позитивными эмоциями. Уважайте друг друга и мнения каждого участника. Мы хотим, чтобы обсуждения были взаимоуважительными и дружелюбными.</p>
   <p>По поводу сотрудничества пишите <a href="https://t.me/CancunLive">@CancunLive</a></p>
 </section>
 
-<section id="report">
-  <h2>🚨 Жалобы и ошибочные ограничения</h2>
+<section id="bot" class="sec s-bot">
+  <h2><span class="ico d">🤖</span>Что делает бот</h2>
+  <p>Правила в чатах сети помогает соблюдать бот-модератор. Он действует по нарастающей: сначала подсказывает, потом удаляет, при повторах ограничивает.</p>
+
+  <figure class="info" aria-label="Лестница реакций бота">
+    <figcaption>Как растёт реакция</figcaption>
+    <ol class="ladder">
+      <li class="l1"><b>Подсказка</b><span>объявление неполное: бот пишет, чего не хватает</span></li>
+      <li class="l2"><b>Удаление</b><span>сообщение не по правилам убирается из чата</span></li>
+      <li class="l3"><b>Мут</b><span>ограничение писать: от 24 часов, при повторе 7, затем 30 дней</span></li>
+      <li class="l4"><b>Бан</b><span>только решением человека, бот сам не банит</span></li>
+    </ol>
+  </figure>
+
+  <ul class="plain">
+    <li>🧹 Если отредактировать старое сообщение (старше 30 минут), оно удаляется.</li>
+    <li>🌍 Ограничение действует сразу во всех чатах сети.</li>
+    <li>🛑 Интим и обман — удаление и мут сразу, без предупреждения.</li>
+  </ul>
+</section>
+
+<section id="report" class="sec s-report">
+  <h2><span class="ico e">🚨</span>Жалобы и ошибочные ограничения</h2>
   <p>Если вы сталкиваетесь с нарушением правил чата со стороны другого участника, используйте команду <strong>/report</strong> в ответ на это сообщение. Доверенные участники также могут поставить на сообщение реакцию 🕊.</p>
   <p>Если вас ограничили по ошибке, сначала напишите боту <a href="https://t.me/LiveKeeperBot">@LiveKeeperBot</a> (команда /account, раздел «Мой аккаунт»): там можно попросить амнистию. Не получилось — <a href="https://t.me/CancunLive">@CancunLive</a>.</p>
 </section>
 
-<section id="chats">
-  <h2>🌴 Правила отдельных чатов</h2>
+<section id="chats" class="sec s-chats">
+  <h2><span class="ico f">🌴</span>Правила отдельных чатов</h2>
   <p>У некоторых чатов есть свои дополнения к этим правилам: тема, язык, особые условия. Они лежат на отдельных страницах <code>rules.livex.my/название-чата</code>. Дополнение чата может что-то разрешить сверх общих правил, но не отменяет их.</p>
   <ul class="chatlist">
     <li><a href="cancun-live/">Cancun Live</a> <span>— дополнений пока нет, действуют общие правила</span></li>
@@ -138,5 +241,5 @@ footer{margin-top:28px;color:var(--muted);font-size:14px;text-align:center}
 
 <p class="final"><strong>За нарушение правил чата — бан.</strong></p>
 
-<footer>rules.livex.my · сеть чатов Live</footer>
+<footer>rules.livex.my · сеть чатов Live · черновик</footer>
 </main></body></html>
